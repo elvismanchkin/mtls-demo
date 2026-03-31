@@ -1,0 +1,26 @@
+server:
+  port: 0
+  ssl:
+    enabled: true
+    key-store-type: PKCS12
+    trust-store-type: PKCS12
+    client-auth: want
+
+spring:
+  cloud:
+    vault:
+      uri: http://localhost:8200
+      token: test-token
+
+vault:
+  certificate:
+    path: secret/certificates
+
+ssl:
+  keystore:
+    password: changeit
+logging:
+  level:
+    dev.tsvinc.mtlsdemo: DEBUG
+    org.springframework.vault: DEBUG
+    org.springframework.security: DEBUG

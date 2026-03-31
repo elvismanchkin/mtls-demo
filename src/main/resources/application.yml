@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: mtls-demo
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store-type: PKCS12
+    trust-store-type: PKCS12
+    client-auth: want
+  undertow:
+    options:
+      server:
+        ENABLE_HTTP2: true
+
+vault:
+  uri: ${VAULT_URI:http://localhost:8200}
+  # Token auth (tests only)
+  token: ${VAULT_TOKEN:}
+  # AppRole auth (production)
+  approle:
+    role-id: ${VAULT_ROLE_ID:}
+    secret-id: ${VAULT_SECRET_ID:}
+  certificate:
+    path: ${VAULT_CERT_PATH:secret/certificates}
+
+ssl:
+  keystore:
+    password: ${SSL_KEYSTORE_PASSWORD:changeit}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+logging:
+  level:
+    dev.tsvinc.mtlsdemo: DEBUG
+    org.springframework.vault: DEBUG
